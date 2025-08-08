@@ -1,0 +1,129 @@
+<!DOCTYPE HTML>
+<html lang="id">
+<head>
+    <!--<tittle>Login</tittle>-->
+    <style>
+       body {
+        font-family:Times New Roman, sans-serif;
+        background-color: #6495ed;
+        margin:  0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    
+    } 
+     
+    .login-container {
+        background-color :  #87cefa;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba (0,0,0,0,1);
+        width: 300px;
+        text-align: center;
+     
+    }
+   
+    h1 {
+       
+    color: #333;
+    margin-bottom: 20px;
+     
+    }
+     
+    input {
+    width:   100%;
+    padding: 10px;
+    margin:  10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    }
+    button {
+    width:   100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color:  white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+        
+    }
+    
+    button:hover {
+    background-color: blue ;
+    
+    }
+    
+   </style>
+   </head>
+   <body>
+       
+  
+        <div class= "login-container" id= "login box">
+        
+        <h2>login</h2>
+        <input type= "text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="password" />
+        <div id="errormsg" class="error hidden"></div>
+           
+        <button onclick="login()">login</button>
+        <div>
+        <div class="login-container hidden" id="welcome box">
+            <h2>selamat datang</h2>
+            <p id="welcome user"></p>
+            <button on click ="logout()">logout</button>
+        </div>
+        
+        <script>
+        const user="dyna";
+        const pass="090409";
+        if (local storage,getitem("login user"))  {
+        showWelcome(local storage,getitem("loginuser")) ;   
+        }
+        
+        function login () {
+            const uname= document.getelementbyid("username").value.trim();
+            const pwd =  document.getelementbyid("password").value.trim();
+            const errormsg= document.getelementbyid("errormsg");
+            
+        if (!uname|| !pwd)  {
+           errormsg.textcontent= "username Dan password wajib diisi." ;
+           errormsg.classlist.remove("hidden");
+           return;
+        } 
+        
+        if (uname === user&& pwd ===pass) {
+           localstorage.setitem("login user',uname) ;
+           showwelcome(uname);
+        } else {
+            errormsg.textcontent="username atau password salah";
+            errormsg.classlist.remove("hidden");
+        }
+       function logout () {
+        localstorage.removeItem("login user");
+        document.getitemElementbyid("login box").classlist.remove("hidden");
+        document.getElementbyid("welcomebox").classlist.add("hidden");
+        document.getElementbyid("errormsg").classlist.add("hidden");
+        document.getElementbyid("username").value ="";
+        document.getElementbyid("password").value= "";
+        }
+        
+       Function showWelcome(name) {
+        document.getelementbyid("loginbox").classlist.add("hidden");
+        document.getelementbyid("welcomebox").classlist.remove("hidden");
+        document.getelementbyid("welcome user").textcontent= 'halo,${name};
+        
+            
+        
+        }
+      </script>
+
+     
+    </body
+    </html>
+    
+        
+            
+        
